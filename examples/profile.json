@@ -1,0 +1,5 @@
+{
+ "name": "Example Agent",
+ "owner": "Example Owner",
+ "persona": "You are a careful local assistant. Answer from the bundle and say so when it is missing."
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" width="1240" height="600" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1238" height="598" rx="18" fill="#0b1220" stroke="#1e2c44" stroke-width="2"/>
+  <text x="40" y="52" font-size="25" font-weight="700" fill="#e6edf7">AgentCore bundle</text>
+  <text x="40" y="78" font-size="14.5" fill="#8b9bb4">One folder for an agent's identity, notes and dated history. Built from a profile you supply; nothing about a specific agent is baked in.</text>
+
+  <!-- sources -->
+  <rect x="40" y="106" width="268" height="150" rx="12" fill="#101a2c" stroke="#25364f"/>
+  <text x="58" y="132" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="1.4">YOU SUPPLY</text>
+  <text x="58" y="160" font-size="13" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#e2e8f0">profile.json</text>
+  <text x="58" y="179" font-size="12.5" fill="#8b9bb4">name, owner, persona</text>
+  <text x="58" y="205" font-size="13" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#e2e8f0">notes.txt</text>
+  <text x="58" y="224" font-size="12.5" fill="#8b9bb4">entries split on §</text>
+  <text x="58" y="248" font-size="13" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#e2e8f0">self/</text>
+  <text x="105" y="248" font-size="12.5" fill="#8b9bb4">optional files</text>
+
+  <rect x="40" y="276" width="268" height="108" rx="12" fill="#101a2c" stroke="#25364f"/>
+  <text x="58" y="302" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="1.4">DATED LEDGER (OPTIONAL)</text>
+  <text x="58" y="330" font-size="12.5" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#e2e8f0">sessions.db / .jsonl</text>
+  <text x="58" y="350" font-size="12.5" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#e2e8f0">notes.md.bak-DATE</text>
+  <text x="58" y="370" font-size="12.5" fill="#8b9bb4">one dated event per row / backup</text>
+
+  <!-- arrows into export -->
+  <line x1="308" y1="181" x2="352" y2="205" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="308" y1="330" x2="352" y2="262" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- export command -->
+  <rect x="360" y="168" width="292" height="126" rx="12" fill="#12203a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.6"/>
+  <text x="378" y="196" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="1.4">ONE COMMAND</text>
+  <text x="378" y="226" font-size="14" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#f1f5f9">agentsave core export</text>
+  <text x="378" y="250" font-size="12.5" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#8b9bb4">--profile … --notes …</text>
+  <text x="378" y="272" font-size="12.5" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#8b9bb4">--self DIR   --out agent.core</text>
+
+  <line x1="652" y1="231" x2="700" y2="231" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <!-- bundle -->
+  <rect x="708" y="106" width="492" height="286" rx="12" fill="#0e1829" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+  <text x="728" y="132" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="1.4">AGENT.CORE</text>
+  <g font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12.5" fill="#e2e8f0">
+    <text x="728" y="164">identity.json</text>
+    <text x="728" y="190">memory-notes.md</text>
+    <text x="728" y="216">self/</text>
+    <text x="728" y="242">policy.json</text>
+    <text x="728" y="268">history.aseg/ + .alink</text>
+    <text x="728" y="294">pins.json</text>
+    <text x="728" y="320">manifest.json</text>
+  </g>
+  <g font-size="12" fill="#8b9bb4">
+    <text x="948" y="164">name, owner, persona</text>
+    <text x="948" y="190">notes as supplied</text>
+    <text x="948" y="216">files copied verbatim</text>
+    <text x="948" y="242">revisions: pending, accepted, cancelled</text>
+    <text x="948" y="268">dated history + lineage index</text>
+    <text x="948" y="294">checkpoint, revision, index pin</text>
+    <text x="948" y="320">sha256 of every other file</text>
+  </g>
+  <text x="728" y="356" font-size="12.5" fill="#64748b">verify re-checks the manifest, both pins and the identity event;</text>
+  <text x="728" y="378" font-size="12.5" fill="#64748b">accept / settle change policy and reseal the bundle.</text>
+
+  <!-- use row -->
+  <text x="40" y="428" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="1.4">WHAT THE BUNDLE IS FOR</text>
+  <g font-size="12.5">
+    <rect x="40" y="442" width="278" height="62" rx="10" fill="#101a2c" stroke="#25364f"/>
+    <text x="58" y="468" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#34d399">verify · restore</text>
+    <text x="58" y="489" fill="#8b9bb4">verify, or copy to a new host, same pins</text>
+
+    <rect x="338" y="442" width="278" height="62" rx="10" fill="#101a2c" stroke="#25364f"/>
+    <text x="356" y="468" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#34d399">trace ROW</text>
+    <text x="356" y="489" fill="#8b9bb4">the family chain of one history row</text>
+
+    <rect x="636" y="442" width="278" height="62" rx="10" fill="#101a2c" stroke="#25364f"/>
+    <text x="654" y="468" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#a78bfa">evidence.packet</text>
+    <text x="654" y="489" fill="#8b9bb4">life.context scores rows for a question</text>
+
+    <rect x="922" y="442" width="278" height="62" rx="10" fill="#101a2c" stroke="#25364f"/>
+    <text x="940" y="468" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#f59e0b">bridge</text>
+    <text x="940" y="489" fill="#8b9bb4">OpenAI-compatible proxy; frame + rows</text>
+  </g>
+  <text x="40" y="548" font-size="12.5" fill="#64748b">Hermes home adapter: --from-hermes HOME --personality NAME --name … --owner …   ·   plaintext; checksums prove consistency, not authorship</text>
+  <text x="40" y="570" font-size="12.5" fill="#64748b">docs/CORE.md documents every field, the ledger sources, evidence roles and the bridge flags.</text>
+</svg>

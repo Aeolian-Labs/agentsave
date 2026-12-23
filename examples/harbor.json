@@ -1,0 +1,28 @@
+{
+  "identity": "Harbor guide",
+  "working": "Plan a crossing",
+  "tasks": ["Confirm departure"],
+  "events": [
+    {
+      "at": "2040-05-03T09:00:00Z",
+      "topic": "route",
+      "value": "ferry",
+      "source": "field",
+      "reason": "The crew confirmed boarding."
+    },
+    {
+      "at": "2040-05-03T10:00:00Z",
+      "topic": "tide",
+      "value": "high",
+      "source": "buoy",
+      "reason": "Harbor gauge reading."
+    },
+    {
+      "at": "2040-05-03T11:00:00Z",
+      "topic": "route",
+      "value": "bridge",
+      "source": "forecast",
+      "reason": "Reopening predicted."
+    }
+  ]
+}

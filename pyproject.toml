@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentsave"
+dynamic = ["version"]
+description = "Local, verifiable checkpoints and dated history for external agent state"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Aeolian Labs" }]
+keywords = ["agent", "checkpoint", "history", "state", "memory", "lineage"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+
+[project.scripts]
+agentsave = "agentsave.__main__:main"
+
+[tool.setuptools]
+packages = ["agentsave"]
+
+[tool.setuptools.dynamic]
+version = { attr = "agentsave.__version__" }

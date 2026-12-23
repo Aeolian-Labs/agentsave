@@ -1,0 +1,13 @@
+{
+  "working": "Bridge inspection complete. Use rail.",
+  "tasks": ["Check ticket availability"],
+  "events": [
+    {
+      "at": "2040-05-03T12:00:00Z",
+      "topic": "route",
+      "source": "field",
+      "value": "rail",
+      "reason": "The bridge remains closed. The station confirmed the train is running."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentSave world-model slot demo</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0c0f14; color: #dfe6ee; font: 14px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 10px; letter-spacing: .02em; }
+  #frame { width: 100%; aspect-ratio: 16/9; border-radius: 10px; background: #11161d; display: block; image-rendering: auto; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  button, a.btn { background: #1b2430; color: #dfe6ee; border: 1px solid #2c3a4b; border-radius: 8px; padding: 6px 10px; font: inherit; cursor: pointer; text-decoration: none; }
+  button:hover, a.btn:hover { background: #24303e; }
+  button.on { background: #2b5f8a; border-color: #3d7fb5; }
+  input[type=range] { flex: 1; min-width: 180px; accent-color: #58a6ff; }
+  .meta { color: #8b98a8; margin-top: 10px; white-space: pre-wrap; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #1b2430; border: 1px solid #2c3a4b; margin-right: 6px; }
+  .pill.alt { border-color: #8a5a2b; color: #f0b46a; }
+  #err { color: #ff7b72; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AgentSave · world-model slot <span id="pill" class="pill">loading…</span></h1>
+  <img id="frame" alt="frame">
+  <div class="row">
+    <button id="play">▶ play</button>
+    <input id="scrub" type="range" min="0" max="0" value="0" step="1">
+    <button id="prev">◀</button><button id="next">▶|</button>
+  </div>
+  <div class="row" id="branches"></div>
+  <div class="row" id="snaps"></div>
+  <div class="row">
+    <button data-act="whatif">⎌ rewind to <span id="snapname">m20</span> → what-if</button>
+    <button data-act="walk">→ walk 4 chunks</button>
+    <a class="btn" id="warm" target="_blank">warm packet</a>
+    <button id="copywarm">⧉ copy warm</button>
+    <a class="btn" id="map" target="_blank">map.html</a>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="meta" id="err"></div>
+</main>
+<script>
+let S = null, i = 0, timer = null, snapIdx = 0;
+const $ = (q) => document.querySelector(q);
+const api = (p, b) => fetch(p, b ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) } : {})
+  .then((r) => r.json()).then((j) => { if (j.error) throw new Error(j.error); return j; });
+
+function draw() {
+  if (!S || !S.anchors.length) return;
+  i = Math.max(0, Math.min(S.anchors.length - 1, i));
+  const a = S.anchors[i];
+  $("#frame").src = "/api/slots/demo/blob/" + a[1].slice(3);
+  $("#scrub").max = S.anchors.length - 1;
+  $("#scrub").value = i;
+  snapIdx = Math.min(snapIdx, S.snapshots.length - 1);
+  $("#snapname").textContent = S.snapshots[snapIdx] || "?";
+  const alt = S.branch !== "main";
+  $("#pill").textContent = "branch " + S.branch + " · " + S.events + " ev · " + S.anchors.length + " anchors";
+  $("#pill").className = "pill" + (alt ? " alt" : "");
+  const sec = (t) => (S.t0 ? Math.round((new Date(a[0]) - new Date(S.t0)) / 1000) : 0);
+  const fmt = (x) => (x >= 60 ? Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0") : x + "s");
+  $("#meta").textContent =
+    "t+" + fmt(sec(a[0])) + " / " + fmt(Math.round((new Date(S.t1) - new Date(S.t0)) / 1000)) + "   " +
+    "pin " + S.pin.slice(0, 16) + "…   " + a[0] + "   " + S.anchors[i][1] +
+    "\nworking: " + S.working + (S.pos ? "   pos " + S.pos : "") +
+    (S.model ? "\nmodel: " + S.model.name + " " + S.model.digest.slice(0, 23) + "…" : "");
+  $("#meta").dataset.i = i;
+  const bs = $("#branches");
+  bs.innerHTML = "";
+  for (const b of S.branches) {
+    const el = document.createElement("button");
+    el.textContent = b; el.className = b === S.branch ? "on" : "";
+    el.onclick = async () => { try { S = await api("/api/slots/demo/switch", { name: b }); i = 0; draw(); } catch (e) { err(e); } };
+    bs.appendChild(el);
+  }
+  $("#warm").href = "/api/slots/demo/warm?k=8&budget=4096";
+  $("#map").href = "/api/slots/demo/map";
+  const ss = $("#snaps");
+  ss.innerHTML = "";
+  for (const sn of S.snapshots) {
+    const at = S.snap_at ? S.snap_at[sn] : null;
+    const el = document.createElement("button");
+    el.textContent = "⏱ " + sn; el.className = sn === (S.snapshots[snapIdx] || "") ? "on" : "";
+    el.title = at || "";
+    el.onclick = () => {
+      snapIdx = S.snapshots.indexOf(sn);
+      if (at) { let k = 0; for (let x = 0; x < S.anchors.length; x++) if (S.anchors[x][0] <= at) k = x; i = k; }
+      draw();
+    };
+    ss.appendChild(el);
+  }
+}
+const err = (e) => { $("#err").textContent = String(e.message || e); };
+
+async function refresh(keep = true) { S = await api("/api/state"); if (!keep) i = 0; draw(); }
+
+$("#play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "▶ play"; return; }
+  $("#play").textContent = "⏸ pause";
+  timer = setInterval(async () => {
+    if (i + 1 < (S?.anchors.length || 0)) { i += 1; draw(); }
+    else { const j = await api("/api/slots/demo/chunk", { actions: "fygrl"[Math.floor(Math.random() * 5)], frame: true }); S = j.state; i = S.anchors.length - 1; draw(); }
+  }, 500);
+};
+$("#scrub").oninput = (e) => { i = +e.target.value; snapIdx = S.snapshots.reduce((k, s, x) => (s === S.snapshots[x] ? x : k), snapIdx); draw(); };
+$("#prev").onclick = () => { i -= 1; draw(); };
+$("#next").onclick = () => { i += 1; draw(); };
+$("#snapname").onclick = () => { snapIdx = (snapIdx + 1) % S.snapshots.length; draw(); };
+$("#copywarm").onclick = async () => {
+  try {
+    const txt = await (await fetch("/api/slots/demo/warm?k=8&budget=4096")).text();
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e1) { /* needs focus */ }
+    if (!ok) {
+      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); ok = document.execCommand("copy"); ta.remove();
+    }
+    $("#copywarm").textContent = (ok ? "✓ " : "warm ") + txt.length + " B";
+    setTimeout(() => { $("#copywarm").textContent = "⧉ copy warm"; }, 1500);
+  } catch (e) { err(e); }
+};
+document.querySelector("[data-act=whatif]").onclick = async () => {
+  try { const ref = S.snapshots[snapIdx] || "m20"; S = await api("/api/slots/demo/whatif", { ref, chunks: 12 }); i = S.anchors.length - 1; draw(); }
+  catch (e) { err(e); }
+};
+document.querySelector("[data-act=walk]").onclick = async () => {
+  try {
+    const tag = S.branch === "main" ? "" : "WHATIF";
+    for (let n = 0; n < 4; n++) { const j = await api("/api/slots/demo/chunk", { actions: "fygrl"[(i + n) % 5], frame: true, tag }); S = j.state; }
+    i = S.anchors.length - 1; draw();
+  } catch (e) { err(e); }
+};
+refresh(false).catch(err);
+</script>
+</body>
+</html>

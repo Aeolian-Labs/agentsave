@@ -1,0 +1,35 @@
+{
+  "name": "agentsave-slot",
+  "version": "1.3.1",
+  "description": "World-model save slot for walkable video: beats + sampler seeds + fr: frame anchors, 4 KB warm packet, branch/rewind, reads Python .atime",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "main": "./agentsave.mjs",
+  "exports": {
+    ".": {
+      "types": "./agentsave.d.ts",
+      "default": "./agentsave.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./agentsave.d.ts",
+  "files": [
+    "agentsave.mjs",
+    "agentsave.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.3"
+  },
+  "keywords": [
+    "world-model",
+    "video",
+    "save",
+    "checkpoint",
+    "diffusion",
+    "rewind",
+    "seed"
+  ]
+}

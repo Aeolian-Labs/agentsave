@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="1" y="1" width="1238" height="558" rx="18" fill="#0b1220" stroke="#1e2c44" stroke-width="2"/>
+  <text x="40" y="52" font-size="25" font-weight="700" fill="#e6edf7">Dated evidence packets</text>
+  <text x="40" y="78" font-size="14.5" fill="#8b9bb4">What a model sees for one claim: the latest live row and the role of every other row. A derived view over dated events, never authority.</text>
+
+  <!-- claim column -->
+  <text x="40" y="118" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="1.4">CLAIM "ROUTE" — FIVE RECORDED ROWS</text>
+
+  <!-- rows -->
+  <g font-size="13">
+    <rect x="40" y="130" width="740" height="54" rx="9" fill="#101a2c" stroke="#25364f"/>
+    <text x="58" y="152" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#94a3b8">2026-11-01</text>
+    <text x="170" y="152" fill="#c7d3e3">route = ferry</text>
+    <text x="340" y="152" fill="#64748b">source field</text>
+    <rect x="560" y="139" width="200" height="24" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="574" y="156" font-size="12" fill="#94a3b8">superseded</text>
+    <text x="58" y="174" font-size="12" fill="#64748b">replaced by the basis below; still retrievable by date</text>
+
+    <rect x="40" y="192" width="740" height="54" rx="9" fill="#101a2c" stroke="#25364f"/>
+    <text x="58" y="214" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#94a3b8">2026-11-02</text>
+    <text x="170" y="214" fill="#c7d3e3">route = bridge</text>
+    <text x="340" y="214" fill="#64748b">source forecast</text>
+    <rect x="560" y="201" width="200" height="24" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="574" y="218" font-size="12" fill="#94a3b8">superseded</text>
+
+    <rect x="40" y="254" width="740" height="58" rx="9" fill="#0e1f2b" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6"/>
+    <text x="58" y="277" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#c7d3e3">2026-11-03</text>
+    <text x="170" y="277" font-weight="700" fill="#f1f5f9">route = rail</text>
+    <text x="340" y="277" fill="#64748b">source inspection</text>
+    <rect x="520" y="264" width="240" height="26" rx="13" fill="#052e22" stroke="#34d399"/>
+    <text x="534" y="282" font-size="12" font-weight="700" fill="#34d399">basis · independence=2</text>
+    <text x="58" y="300" font-size="12" fill="#8b9bb4">the latest live row; two distinct dated origins behind it</text>
+
+    <rect x="40" y="322" width="740" height="50" rx="9" fill="#101a2c" stroke="#25364f"/>
+    <text x="58" y="346" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#94a3b8">2026-11-03</text>
+    <text x="170" y="346" fill="#c7d3e3">withdraw → source forecast</text>
+    <text x="560" y="334" font-size="12" font-weight="700" fill="#f59e0b">withdrawal</text>
+    <text x="560" y="352" font-size="11.5" fill="#8b9bb4">retracts that origin from here on</text>
+
+    <rect x="40" y="380" width="740" height="56" rx="9" fill="#241318" stroke="#f87171" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="58" y="403" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#c7d3e3">2026-11-04</text>
+    <text x="170" y="403" fill="#c7d3e3">route = bridge (repeat)</text>
+    <text x="340" y="403" fill="#64748b">source forecast</text>
+    <rect x="520" y="391" width="240" height="24" rx="12" fill="#3a151b" stroke="#f87171"/>
+    <text x="534" y="408" font-size="12" fill="#f87171">withdrawn — never current</text>
+    <text x="58" y="425" font-size="12" fill="#8b9bb4">citing the retracted origin does not revive it</text>
+  </g>
+
+  <!-- legend -->
+  <rect x="810" y="130" width="390" height="306" rx="12" fill="#101a2c" stroke="#25364f"/>
+  <text x="830" y="158" font-size="11.5" font-weight="700" fill="#64748b" letter-spacing="1.4">ROLE TAGS</text>
+  <g font-size="12.5" fill="#c7d3e3">
+    <text x="830" y="190"><tspan font-weight="700" fill="#34d399">basis</tspan>  latest live row for a claim</text>
+    <text x="830" y="212" fill="#8b9bb4">independence = distinct dated origins,</text>
+    <text x="830" y="230" fill="#8b9bb4">counted once; unknown if no origin</text>
+    <text x="830" y="262"><tspan font-weight="700" fill="#94a3b8">superseded</tspan>  older live row the</text>
+    <text x="830" y="280" fill="#8b9bb4">basis replaced</text>
+    <text x="830" y="312"><tspan font-weight="700" fill="#f87171">withdrawn</tspan>  origin retracted by a</text>
+    <text x="830" y="330" fill="#8b9bb4">dated withdrawal notice</text>
+    <text x="830" y="362"><tspan font-weight="700" fill="#f59e0b">withdrawal</tspan>  the notice row itself;</text>
+    <text x="830" y="380" fill="#8b9bb4">applies at or before the cutoff</text>
+    <text x="830" y="412"><tspan font-weight="700" fill="#a78bfa">observation</tspan>  dated row with no</text>
+    <text x="830" y="430" fill="#8b9bb4">competing claim</text>
+  </g>
+
+  <rect x="40" y="466" width="1160" height="66" rx="12" fill="#101a2c" stroke="#25364f"/>
+  <text x="60" y="492" font-size="12.5" fill="#c7d3e3"><tspan font-family="DejaVu Sans Mono, Consolas, monospace" fill="#38bdf8">evidence.packet(events, question, limit=10, as_of=None, stream_topics=...)</tspan>   structured rows with roles</text>
+  <text x="60" y="516" font-size="12.5" fill="#c7d3e3"><tspan font-family="DejaVu Sans Mono, Consolas, monospace" fill="#38bdf8">evidence.claim(events, key, ...)</tspan>   one claim with its full role trail   ·   <tspan font-family="DejaVu Sans Mono, Consolas, monospace" fill="#38bdf8">evidence.render(packet)</tspan>   one dated line per row</text>
+</svg>

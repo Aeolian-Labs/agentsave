@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" width="1240" height="540" font-family="DejaVu Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12203a"/>
+      <stop offset="1" stop-color="#0d1626"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1238" height="538" rx="18" fill="#0b1220" stroke="#1e2c44" stroke-width="2"/>
+  <text x="40" y="54" font-size="27" font-weight="700" fill="#e6edf7">AgentSave</text>
+  <text x="40" y="82" font-size="15" fill="#8b9bb4">Save the state an agent runs on: its working context and the dated evidence behind it.</text>
+
+  <!-- input -->
+  <rect x="40" y="122" width="252" height="176" rx="12" fill="#101a2c" stroke="#25364f"/>
+  <text x="60" y="152" font-size="12" font-weight="700" fill="#64748b" letter-spacing="1.4">STATE TO SAVE</text>
+  <text x="60" y="184" font-size="14" fill="#c7d3e3">identity text</text>
+  <text x="60" y="210" font-size="14" fill="#c7d3e3">working notes</text>
+  <text x="60" y="236" font-size="14" fill="#c7d3e3">outstanding tasks</text>
+  <text x="60" y="262" font-size="14" fill="#c7d3e3">events: at, topic,</text>
+  <text x="60" y="284" font-size="14" fill="#c7d3e3">value, source, reason</text>
+
+  <!-- arrow: save -->
+  <line x1="292" y1="210" x2="378" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="296" y="196" font-size="13" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#38bdf8">save()</text>
+  <text x="296" y="234" font-size="12" fill="#8b9bb4">returns a</text>
+  <text x="296" y="250" font-size="12" fill="#8b9bb4">content ID</text>
+
+  <!-- file -->
+  <rect x="390" y="122" width="252" height="176" rx="12" fill="url(#g1)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
+  <text x="410" y="152" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="1.4">ONE FILE</text>
+  <text x="410" y="196" font-size="26" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#f1f5f9">name.asav</text>
+  <text x="410" y="228" font-size="13.5" fill="#c7d3e3">manifest, index, every event row</text>
+  <text x="410" y="252" font-size="13.5" fill="#c7d3e3">sealed, verified byte by byte</text>
+  <text x="410" y="278" font-size="13.5" fill="#8b9bb4">keep the pin separately</text>
+  <text x="410" y="296" font-size="13.5" fill="#8b9bb4">to detect a swapped file</text>
+
+  <!-- bus -->
+  <line x1="642" y1="210" x2="704" y2="210" stroke="#38bdf8" stroke-width="2.5"/>
+  <line x1="704" y1="146" x2="704" y2="450" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+
+  <!-- six actions -->
+  <g font-size="13.5">
+    <g>
+      <line x1="704" y1="146" x2="740" y2="146" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="122" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="143" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#34d399">restore</text>
+      <text x="758" y="161" font-size="12.5" fill="#8b9bb4">reopen the context, verify first; --full adds the original events</text>
+    </g>
+    <g>
+      <line x1="704" y1="206" x2="740" y2="206" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="182" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="203" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#34d399">recall</text>
+      <text x="758" y="221" font-size="12.5" fill="#8b9bb4">latest value, or original evidence with --source / --as-of / --evidence</text>
+    </g>
+    <g>
+      <line x1="704" y1="266" x2="740" y2="266" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="242" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="263" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#34d399">verify</text>
+      <text x="758" y="281" font-size="12.5" fill="#8b9bb4">check manifest, index and every row; a damaged archive fails loudly</text>
+    </g>
+    <g>
+      <line x1="704" y1="326" x2="740" y2="326" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="302" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="323" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#a78bfa">fork</text>
+      <text x="758" y="341" font-size="12.5" fill="#8b9bb4">child keeps its own full copy of the history and records its parent ID</text>
+    </g>
+    <g>
+      <line x1="704" y1="386" x2="740" y2="386" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="362" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="383" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#a78bfa">timeline</text>
+      <text x="758" y="401" font-size="12.5" fill="#8b9bb4">branch, switch, roll back, explore shared history (.atime journals)</text>
+    </g>
+    <g>
+      <line x1="704" y1="446" x2="740" y2="446" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+      <rect x="740" y="422" width="460" height="48" rx="9" fill="#101a2c" stroke="#25364f"/>
+      <text x="758" y="443" font-size="13.5" font-weight="700" font-family="DejaVu Sans Mono, Consolas, monospace" fill="#f59e0b">handoff</text>
+      <text x="758" y="461" font-size="12.5" fill="#8b9bb4">bounded UTF-8 packet for a fresh receiver, checked against a pin</text>
+    </g>
+  </g>
+
+  <text x="40" y="516" font-size="12.5" fill="#64748b">Standard library only · Python 3.11+ · plaintext files · one writer assumed · verify checks consistency, not who wrote the data</text>
+</svg>
